@@ -25,3 +25,5 @@ class TagSerializer(serializers.ModelSerializer):  # type: ignore[type-arg]
         if self.instance and self.instance.is_system_tag:  # type: ignore[union-attr]
             raise serializers.ValidationError("Cannot update a system tag.")
         return super().validate(attrs)  # type: ignore[no-any-return]
+    
+

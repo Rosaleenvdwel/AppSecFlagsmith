@@ -16,7 +16,7 @@ def get_hashed_percentage_for_object_ids(
     """
 
     to_hash = ",".join(str(id_) for id_ in list(object_ids) * iterations)
-    hashed_value = hashlib.md5(to_hash.encode("utf-8"))
+    hashed_value = hashlib.sha256(to_hash.encode("utf-8"))
     hashed_value_as_int = int(hashed_value.hexdigest(), base=16)
     value = (hashed_value_as_int % 9999) / 9998
 

@@ -328,6 +328,7 @@ REST_FRAMEWORK = {
     ],
 }
 MIDDLEWARE = [
+    "csp.middleware.CSPMiddleware", 
     "common.core.middleware.APIResponseVersionHeaderMiddleware",
     "common.gunicorn.middleware.RouteLoggerMiddleware",
     "django.middleware.security.SecurityMiddleware",
@@ -684,7 +685,7 @@ ENABLE_DB_LOGGING = env.bool("DJANGO_ENABLE_DB_LOGGING", default=False)
 if ENABLE_DB_LOGGING:
     if not DEBUG:
         warnings.warn("Setting DEBUG=True to ensure DB logging functions correctly.")
-        DEBUG = True
+        DEBUG = False
 
     LOGGING["loggers"]["django.db.backends"] = {
         "level": "DEBUG",
@@ -1465,3 +1466,20 @@ DOCGEN_MODE = env.bool("DOCGEN_MODE", default=False)
 REQUIRE_AUTHENTICATION_FOR_API_DOCS = env.bool(
     "REQUIRE_AUTHENTICATION_FOR_API_DOCS", default=False
 )
+
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = True
+
+INSTALLED_APPS.append("csp")
+
+
+CSP_DEFAULT_SRC = ("'self'",)
+CSP_SCRIPT_SRC = ("'self'", "'unsafe-inline'")
+CSP_STYLE_SRC = ("'self'", "'unsafe-inline'")
+CSP_IMG_SRC = ("'self'", "data:", "https:")
+CSP_FONT_SRC = ("'self'", "data:")
+CSP_CONNECT_SRC = ("'self'",)
+CSP_FRAME_ANCESTORS = ("'none'",)
+CSP_OBJECT_SRC = ("'none'",)

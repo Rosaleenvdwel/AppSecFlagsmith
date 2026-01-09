@@ -228,14 +228,16 @@ def organisation_info(request: HttpRequest, organisation_id: int) -> HttpRespons
         event_list, labels = get_event_list_for_organisation(
             organisation_id, date_start
         )
+       
         context["event_list"] = event_list
-        context["traits"] = mark_safe(json.dumps(event_list["traits"]))
-        context["identities"] = mark_safe(json.dumps(event_list["identities"]))
-        context["flags"] = mark_safe(json.dumps(event_list["flags"]))
-        context["environment_documents"] = mark_safe(
-            json.dumps(event_list["environment-document"])
+        context["traits"] = json.dumps(event_list["traits"])
+        context["identities"] = json.dumps(event_list["identities"])
+        context["flags"] = json.dumps(event_list["flags"])
+        context["environment_documents"] = json.dumps(
+            event_list["environment-document"]
         )
-        context["labels"] = mark_safe(json.dumps(labels))
+        context["labels"] = json.dumps(labels)
+
 
         date_starts = {}
         date_starts["24h"] = now - timedelta(days=1)
